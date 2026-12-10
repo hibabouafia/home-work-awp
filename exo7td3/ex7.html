@@ -1,0 +1,46 @@
+<html>
+<head>
+<title>exercise 7 (xmlhttprequest)</title>
+<script>
+// full name: bouafia hiba a1 et Adnane abdelbar a1
+var xhrequest = null;
+
+function startJS() {
+    if (window.XMLHttpRequest) {
+        xhrequest = new XMLHttpRequest();
+    } else {
+        xhrequest = new ActiveXObject("Microsoft.XMLHTTP");
+    }
+    xhrequest.onreadystatechange = changePage;
+    xhrequest.open("GET", "students.json", true);
+    xhrequest.send(null);
+}
+
+function changePage() {
+    if (xhrequest.readyState == 4 && xhrequest.status == 200) {
+        var students = JSON.parse(xhrequest.responseText);
+        var name = document.getElementById("search").value.toLowerCase();
+        var rows = "";
+        for (var i = 0; i < students.length; i++) {
+            var s = students[i];
+            if (s.lastname.indexOf(name) != -1 || s.firstname.indexOf(name) != -1) {
+                rows += "<tr><td>" + s.lastname + "</td><td>" + s.firstname + "</td><td>" + s.email + "</td></tr>";
+            }
+        }
+        if (rows == "") {
+            rows = "<tr><td colspan='3'>no student found</td></tr>";
+        }
+        document.getElementById("result").innerHTML = rows;
+    }
+}
+</script>
+</head>
+<body>
+<h3>find a student</h3>
+<input type="text" id="search" placeholder="search by name" onkeyup="startJS();" />
+<table border="1">
+<tr><th>last name</th><th>first name</th><th>email</th></tr>
+<tbody id="result"></tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,8 @@
+[
+  { "lastname": "benali", "firstname": "amine", "email": "amine.benali@example.com" },
+  { "lastname": "hachelef", "firstname": "lina", "email": "lina.hachelef@example.com" },
+  { "lastname": "kaci", "firstname": "yasmine", "email": "yasmine.kaci@example.com" },
+  { "lastname": "messaoud", "firstname": "karim", "email": "karim.messaoud@example.com" },
+  { "lastname": "boudiaf", "firstname": "sara", "email": "sara.boudiaf@example.com" },
+  { "lastname": "ziane", "firstname": "walid", "email": "walid.ziane@example.com" }
+]
